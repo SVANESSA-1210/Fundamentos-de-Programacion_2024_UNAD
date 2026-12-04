@@ -1,0 +1,47 @@
+######################################################
+#Nombre del estudiante: Sara Vanessa Martinez Muñoz
+#Grupo:1072
+#Programa: Ingeniería electrónica
+#Fuente autor: Propia
+#Fecha: Diciembre/2026
+######################################################
+
+#Problema #1: Nivel de comprommiso de sesiones
+def clasificae_compromiso (duracion, clics):
+    "Clasifica el nivel de compromiso de una sesión según su duración y cantidad de clics"
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+#Datos iniciales: Matriz con 5 sesiones
+#Formato por fila: [ID del cliente, duración de la sesión, cantidad de clics]
+
+sesiones =[
+    ["C001",240, 12],
+    ["C002",45, 2],
+    ["C003",120, 5],
+    ["C004",200, 6],
+    ["C005",30, 10],
+    ["C006",90, 1]
+]
+
+#Salida: Informe
+print("="*40)
+print("Informe de Compromiso de Sesiones")
+print("="*40)
+
+print(f"{'ID Cliente':<12} {'Duración (s)':<10} {'Clics':<8} {'Clasificación'}")
+print("="*40)
+
+for sesion in sesiones:
+    id_cliente: str = sesion[0]
+    duracion: int = sesion[1]
+    clics: int = sesion[2]
+
+    clasificacion: str = clasificae_compromiso(duracion, clics)
+    print(f"{id_cliente:<12} {duracion:<12} {clics:<8} {clasificacion}")
+
+print("="*40)
